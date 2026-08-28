@@ -1,25 +1,706 @@
-<!DOCTYPE html>
+<!doctype html>
+<html lang="pt-BR"><head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260828-05-5fe3063","C":{"Abril Fatface":"YACgEZbkUVE,0","Alfa Slab One":"YACgEYS9sJU,0","Anton":"YACgEcYqQ-A,0","Archivo":"YAHO2-t-jNE,0","Arial":"YAGyDvJ_4Ts,0","Bebas Neue":"YACgESME5ew,0","Bricolage Grotesque":"YAFyMcdwzpc,0","Canva Sans":"YAFLd8sKbwc,2","Caveat":"YALBs2ploWQ,0","Comic Sans MS":"YAHO2VMiyZo,0","Cormorant Garamond":"YAFdJhX-538,0","Courier New":"YAGzXiGs0_8,0","DM Sans":"YAD1aU3sLnI,0","DM Serif Display":"YAD1aYG82rc,0","Forum":"YACgEcnnqB4,0","Fraunces":"YAEul-FRQw4,0","Georgia":"YAGzXkO0pEM,0","Helvetica Neue":"YAFcf6CtJfI,0","Impact":"YAFcfnjI7Vk,0","Inter":"YAFdJvSyp_k,3","Iowan Old Style":"YAGNIFa8j9o,0","Jacques Francois":"YAHO2a5g66Q,0","JetBrains Mono":"YAFdJksXcAk,0","Libre Baskerville":"YACgEUFdPdA,0","Manrope":"YAHO2b2feC4,0","Merriweather":"YACgEXvHxxs,0","Montserrat":"YADLjI9qxTA,0","Nunito":"YACgEX8C5Gg,0","Oleo Script":"YACgEQQ14jI,0","Phantom Sans":"YAHO2E8Pb88,0","Playfair Display":"YACgEYmuCJE,0","Poppins":"YAFdJjbTu24,1","Press Start 2P":"YAFyGr-8pmQ,0","Quicksand":"YADWjpfPmdk,0","Raleway":"YACgEVg3xZg,0","Segoe UI":"YAHNdRD1Klw,0","Source Sans 3":"YAG4lO1Mj10,0","Spectral":"YAHO2rVUHIM,0","Times New Roman":"YAGzXW3gftg,0","Times":"YAGzXW3gftg,0","Ubuntu":"YACgERDU--Q,0","Work Sans":"YAGXhLOKv44,0","Yellowtail":"YACgEYG4kG4,0","ui-monospace":"YADlN8CFZ8Q,0","ui-sans-serif":"YACkoN-xg4g,0"}}');</script><script src="/_sdk/50d846425a1e5082.telemetry_sdk.js" integrity="sha512-Otbex+ztlVbcEGql0rXGd/3E3ee/hqAntg6DeuUEMG6pIPbXGOSvZbFZVzknAXi1tH/itQ+ijEhOTr2aWj6CXg=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GAMEVERSE: uma jornada educativa pelo universo dos jogos digitais.">
+  <title>GAMEVERSE — Jogos Digitais</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --bg: #07111f;
+      --surface: #0d1b2d;
+      --surface-2: #12253d;
+      --text: #eef6ff;
+      --muted: #a7b8ca;
+      --line: #25415f;
+      --cyan: #20d9f2;
+      --blue: #4d7cff;
+      --purple: #a855f7;
+      --pink: #ef5da8;
+      --good: #52dc9a;
+      --bad: #ff7b8f;
+      --shadow: 0 18px 45px rgba(0, 0, 0, .28);
+    }
 
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="style.css" />
-    <title>Document</title>
-  </head>
+    [data-theme="light"] {
+      --bg: #edf5ff;
+      --surface: #ffffff;
+      --surface-2: #e5effd;
+      --text: #10243b;
+      --muted: #52677e;
+      --line: #bed0e7;
+      --cyan: #007e9a;
+      --blue: #2856d7;
+      --purple: #7439ca;
+      --pink: #c52b79;
+      --good: #087c45;
+      --bad: #bc2541;
+      --shadow: 0 15px 35px rgba(44, 79, 115, .14);
+    }
 
-  <body></body>
-</html>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      width: 100%;
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Work Sans", sans-serif;
+      line-height: 1.6;
+      transition: background .25s ease, color .25s ease;
+    }
 
-<script src="script.js"></script>
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    :focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+    .skip-link {
+      position: absolute; left: 1rem; top: -5rem; z-index: 100;
+      background: var(--cyan); color: #001018; padding: .65rem 1rem;
+      border-radius: .55rem; font-weight: 800;
+    }
+    .skip-link:focus { top: 1rem; }
 
-<body>
-  <div class="caixa-principal">
-    <h1>Você decide o futuro da IA</h1>
-    <div class="caixa-perguntas"></div>
-    <div class="caixa-alternativas"></div>
-    <div class="caixa-resultado">
-        <p class="texto-resultado"></p>
+    .site-header {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+    .header-inner {
+      width: min(1160px, calc(100% - 2rem)); min-height: 4.7rem; margin: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .brand {
+      letter-spacing: .12em; font-weight: 900; color: var(--text);
+      white-space: nowrap; font-size: 1.05rem;
+    }
+    .brand span { color: var(--cyan); }
+    .nav-wrap { display: flex; align-items: center; gap: .6rem; }
+    .main-nav { display: flex; align-items: center; gap: .15rem; }
+    .main-nav a {
+      color: var(--muted); padding: .55rem .72rem; border-radius: .55rem;
+      font-size: .9rem; font-weight: 700;
+    }
+    .main-nav a:hover, .main-nav a[aria-current="page"] {
+      color: var(--text); background: var(--surface-2);
+    }
+    .icon-button {
+      min-width: 2.7rem; min-height: 2.7rem; padding: .5rem .75rem;
+      border: 1px solid var(--line); border-radius: .7rem; color: var(--text);
+      background: var(--surface); font-weight: 800;
+    }
+    .icon-button:hover { border-color: var(--cyan); color: var(--cyan); }
+    .menu-button { display: none; }
+
+    main { width: 100%; }
+    section { scroll-margin-top: 5.5rem; }
+    .section-shell { width: min(1160px, calc(100% - 2rem)); margin: auto; padding: 5.6rem 0; }
+    .eyebrow {
+      display: inline-flex; color: var(--cyan); font-size: .77rem; font-weight: 900;
+      letter-spacing: .14em; text-transform: uppercase; margin-bottom: .7rem;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h2 { line-height: 1.12; font-size: clamp(1.9rem, 4vw, 3rem); margin-bottom: .8rem; }
+    h3 { line-height: 1.2; margin-bottom: .55rem; }
+    .intro { color: var(--muted); max-width: 46rem; font-size: 1.05rem; }
+    .hero {
+      min-height: calc(88 * min(var(--vh, 1vh), 1vh));
+      display: grid; place-items: center; position: relative; overflow: hidden;
+      background:
+        radial-gradient(circle at 78% 32%, rgba(91, 54, 232, .28), transparent 31%),
+        radial-gradient(circle at 15% 80%, rgba(0, 211, 238, .16), transparent 29%);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; opacity: .32; pointer-events: none;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 42px 42px; mask-image: linear-gradient(to bottom, black, transparent);
+    }
+    .hero-grid {
+      width: min(1160px, calc(100% - 2rem)); display: grid; grid-template-columns: 1.04fr .96fr;
+      align-items: center; gap: clamp(2rem, 6vw, 5rem); padding: 5rem 0; position: relative;
+    }
+    .hero-copy { animation: enter .7s ease both; }
+    .hero-copy h1 { font-size: clamp(3rem, 8vw, 6.5rem); line-height: .9; letter-spacing: -.07em; margin-bottom: 1.25rem; }
+    .hero-copy h1 span { color: var(--cyan); text-shadow: 0 0 30px color-mix(in srgb, var(--cyan) 55%, transparent); }
+    .hero-copy p { color: var(--muted); max-width: 38rem; font-size: clamp(1rem, 2vw, 1.22rem); }
+    .hero-actions, .filter-row, .timeline-grid { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .hero-actions { margin-top: 1.65rem; }
+    .action {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 3rem;
+      border: 1px solid transparent; border-radius: .75rem; padding: .7rem 1.1rem;
+      font-weight: 900; transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .action:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(51, 144, 255, .22); }
+    .action-primary { background: linear-gradient(135deg, var(--blue), var(--purple)); color: #fff; }
+    .action-secondary { border-color: var(--line); background: var(--surface); color: var(--text); }
+
+    .game-panel {
+      min-height: 350px; border: 1px solid color-mix(in srgb, var(--cyan) 50%, var(--line));
+      border-radius: 1.4rem; background: linear-gradient(145deg, var(--surface), #10122d);
+      box-shadow: var(--shadow), 0 0 46px rgba(41, 104, 255, .18); position: relative;
+      overflow: hidden; animation: float 5s ease-in-out infinite;
+    }
+    .hud-label { position: absolute; color: var(--cyan); font: 800 .7rem monospace; letter-spacing: .12em; }
+    .hud-label.one { top: 1.4rem; left: 1.4rem; } .hud-label.two { bottom: 1.4rem; right: 1.4rem; }
+    .panel-orb { position: absolute; width: 150px; aspect-ratio: 1; border: 18px solid var(--purple); border-radius: 50%; top: 55px; right: 55px; box-shadow: 0 0 38px rgba(168, 85, 247, .5); }
+    .panel-orb::after { content: ""; position: absolute; inset: 23px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 28px var(--cyan); }
+    .controller { position: absolute; width: 250px; height: 115px; left: 50%; bottom: 47px; transform: translateX(-50%) rotate(-6deg); border-radius: 55px 55px 45px 45px; background: linear-gradient(140deg, #293a6b, #10162f); border: 1px solid #627aca; box-shadow: 0 18px 25px rgba(0,0,0,.4); }
+    .controller::before, .controller::after { content: ""; position: absolute; width: 48px; height: 48px; border-radius: 50%; top: 31px; background: #16213e; border: 5px solid #344b82; }
+    .controller::before { left: 36px; } .controller::after { right: 34px; box-shadow: -17px -10px 0 -9px var(--pink), 0 -17px 0 -9px var(--cyan), 17px -10px 0 -9px var(--purple), 0 0 0 3px #16213e; }
+    .pixels { position: absolute; inset: 0; background-image: radial-gradient(var(--cyan) 1.4px, transparent 1.5px); background-size: 23px 23px; opacity: .28; }
+
+    .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2rem; }
+    .info-card, .genre-card, .fact-card, .column-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 1rem;
+      padding: 1.25rem; box-shadow: var(--shadow);
+    }
+    .info-icon { font-size: 1.8rem; display: block; margin-bottom: .7rem; }
+    .info-card p, .genre-card p, .fact-card p, .column-card p { color: var(--muted); margin-bottom: 0; }
+    .genre-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .result-count { color: var(--muted); font-weight: 700; }
+    .filter-button, .timeline-button {
+      min-height: 2.7rem; padding: .5rem .82rem; border: 1px solid var(--line);
+      border-radius: .65rem; background: var(--surface); color: var(--text); font-weight: 800;
+    }
+    .filter-button:hover, .filter-button[aria-pressed="true"], .timeline-button:hover, .timeline-button[aria-expanded="true"] {
+      border-color: var(--cyan); background: color-mix(in srgb, var(--cyan) 13%, var(--surface)); color: var(--cyan);
+    }
+    .genre-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.2rem; }
+    .genre-card { min-height: 190px; }
+    .genre-card .genre-symbol { font-size: 1.55rem; float: right; }
+    .genre-example { color: var(--cyan) !important; margin-top: 1rem !important; font-size: .88rem; font-weight: 800; }
+
+    .evolution { background: color-mix(in srgb, var(--surface) 55%, transparent); border-block: 1px solid var(--line); }
+    .timeline-grid { margin-top: 1.6rem; }
+    .timeline-button { flex: 1 1 165px; text-align: left; }
+    .timeline-button strong { display: block; font-size: .83rem; }
+    .timeline-button span { color: var(--muted); display: block; font-size: .77rem; margin-top: .25rem; }
+    .timeline-detail { margin-top: 1.15rem; background: var(--surface-2); border-left: 4px solid var(--cyan); border-radius: .85rem; padding: 1.2rem; }
+    .timeline-detail p { color: var(--muted); margin-bottom: 0; }
+
+    .two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+    .column-card.benefits { border-top: 4px solid var(--good); }
+    .column-card.challenges { border-top: 4px solid var(--pink); }
+    .column-card ul { margin: 1rem 0 0; padding-left: 1.25rem; color: var(--muted); }
+    .column-card li { margin-bottom: .5rem; }
+
+    .curiosity-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 1rem; margin-top: 1.8rem; }
+    .fact-card { display: grid; align-content: center; min-height: 230px; }
+    .fact-card.is-updating { animation: pulse .45s ease; }
+    .fact-card strong { color: var(--cyan); margin-bottom: .7rem; }
+    .counter { color: var(--muted); font-size: .9rem; margin-top: 1rem; }
+    .quiz-box { margin-top: 1.8rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2rem; padding: clamp(1.2rem, 4vw, 2rem); box-shadow: var(--shadow); }
+    .progress-track { height: .7rem; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: .85rem 0 1.4rem; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--purple)); transition: width .3s ease; }
+    .quiz-status { color: var(--muted); font-weight: 700; }
+    .question-title { font-size: clamp(1.35rem, 3vw, 1.9rem); margin-bottom: 1rem; }
+    .answer-list { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+    .answer-button { min-height: 3.35rem; text-align: left; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface-2); color: var(--text); padding: .8rem; font-weight: 700; }
+    .answer-button:hover:not(:disabled) { border-color: var(--cyan); }
+    .answer-button:disabled { cursor: default; opacity: 1; }
+    .answer-button.correct { border-color: var(--good); background: color-mix(in srgb, var(--good) 18%, var(--surface)); }
+    .answer-button.incorrect { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 15%, var(--surface)); }
+    .feedback { min-height: 1.7rem; font-weight: 800; margin: 1rem 0; }
+    .feedback.correct-text { color: var(--good); } .feedback.incorrect-text { color: var(--bad); }
+    .next-wrap { min-height: 3.2rem; }
+    .hidden { display: none !important; }
+
+    .site-footer { border-top: 1px solid var(--line); background: var(--surface); }
+    .footer-inner { width: min(1160px, calc(100% - 2rem)); margin: auto; padding: 2rem 0; display: grid; gap: 1rem; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: .8rem 1.1rem; color: var(--muted); font-size: .92rem; }
+    .footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .9rem; }
+    .to-top { align-self: start; }
+
+    @keyframes enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float { 50% { transform: translateY(-8px); } }
+    @keyframes pulse { 50% { transform: scale(1.015); box-shadow: 0 0 25px rgba(32, 217, 242, .24); } }
+
+    @media (max-width: 850px) {
+      .menu-button { display: inline-flex; align-items: center; justify-content: center; }
+      .main-nav {
+        position: absolute; left: 1rem; right: 1rem; top: calc(100% + .5rem); display: none;
+        flex-direction: column; align-items: stretch; padding: .65rem; border: 1px solid var(--line);
+        background: var(--surface); border-radius: .9rem; box-shadow: var(--shadow);
+      }
+      .main-nav.is-open { display: flex; }
+      .main-nav a { padding: .75rem; }
+      .hero-grid, .curiosity-layout { grid-template-columns: 1fr; }
+      .game-panel { min-height: 280px; max-width: 560px; width: 100%; margin: auto; }
+      .cards, .genre-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .header-inner, .section-shell, .hero-grid, .footer-inner { width: min(100% - 1.25rem, 1160px); }
+      .theme-label { display: none; }
+      .cards, .genre-grid, .two-columns, .answer-list { grid-template-columns: 1fr; }
+      .hero-copy h1 { font-size: clamp(3.1rem, 16vw, 4.6rem); }
+      .hero-actions .action { width: 100%; }
+      .panel-orb { right: 25px; width: 120px; border-width: 14px; }
+      .controller { transform: translateX(-50%) scale(.82) rotate(-6deg); }
+      .footer-bottom { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="/_sdk/b3bf9e8ac58e6ad6.data_sdk.js" type="text/javascript" integrity="sha512-otc1u9NYq9Ms5Jt//7vmhrrqR5CLPr8Jdgs6741gqniClfLMcfmC+jK/cKuQdhLv6G0esJ/FzaMS9tv0T/vj/Q=="></script>
+  <script src="/_sdk/a6de989e8af05ea5.resizing_sdk.js" type="text/javascript" integrity="sha512-cceAQMIleYr/3eg7o5WzN46w0HpgI1sxi+5kDUb7CmTjHEpgBtINDxtOpnNeUtujjui8NG0OSDgUMl0/E2lT2A=="></script>
+ </head>
+ <body data-template-id="__page-root" style="background: rgb(7, 17, 31);"><a class="skip-link" href="#conteudo" data-template-id="skip-link" style="background: rgb(32, 217, 242); color: rgb(0, 16, 24); font-weight: 800; font-style: normal; font-size: 16px;">Pular para o conteúdo</a>
+  <header class="site-header" data-template-id="site-header" style="background: rgb(7, 17, 31);">
+   <div class="header-inner"><a class="brand canva-link" href="#inicio" data-template-id="brand-link" style="color: rgb(238, 246, 255); font-weight: 900; font-size: 17px;"><span>GAME</span>VERSE</a>
+    <div class="nav-wrap">
+     <nav class="main-nav" id="main-navigation" aria-label="Navegação principal" data-template-id="main-nav" style="background: rgb(13, 27, 45);"><a class="canva-link" href="#inicio" data-section-link="inicio" data-template-id="nav-home" style="color: rgb(167, 184, 202); font-weight: 700; font-style: normal; font-size: 16px;">Início</a> <a class="canva-link" href="#generos" data-section-link="generos" data-template-id="nav-genres" style="color: rgb(167, 184, 202); font-weight: 700; font-style: normal; font-size: 16px;">Gêneros</a> <a class="canva-link" href="#evolucao" data-section-link="evolucao" data-template-id="nav-evolution" style="color: rgb(167, 184, 202); font-weight: 700; font-style: normal; font-size: 16px;">Evolução</a> <a class="canva-link" href="#beneficios" data-section-link="beneficios" data-template-id="nav-benefits" style="color: rgb(167, 184, 202); font-weight: 700; font-style: normal; font-size: 16px;">Benefícios</a> <a class="canva-link" href="#quiz" data-section-link="quiz" data-template-id="nav-quiz" style="color: rgb(167, 184, 202); font-weight: 700; font-style: normal; font-size: 16px;">Quiz</a>
+     </nav><button class="icon-button menu-button canva-button" id="menu-toggle" type="button" aria-controls="main-navigation" aria-expanded="false" data-template-id="menu-button" style="background: rgb(13, 27, 45); color: rgb(238, 246, 255); font-weight: 800; font-style: normal; font-size: 16px;">☰</button> <button class="icon-button canva-button" id="theme-toggle" type="button" aria-label="Alternar modo claro e escuro" aria-pressed="false" data-template-id="theme-button" style="background: rgb(13, 27, 45); color: rgb(238, 246, 255); font-weight: 800;"><span id="theme-icon">◐</span> <span class="theme-label" id="theme-label">Tema</span></button>
     </div>
-  </div>
-</body>
+   </div>
+  </header>
+  <main id="conteudo">
+   <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="hero-grid">
+     <div class="hero-copy"><span class="eyebrow" data-template-id="hero-eyebrow" style="color: rgb(32, 217, 242); font-weight: 900; font-style: normal; font-size: 16px; letter-spacing: 0.12rem;">Projeto escolar · Cultura digital</span>
+      <h1 id="hero-title" data-template-id="hero-title" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 32px;">JOGOS DIGITAIS</h1>
+      <p data-template-id="hero-subtitle" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 19px;">Uma jornada pela história, criatividade e tecnologia por trás dos games.</p>
+      <div class="hero-actions"><a href="#generos" class="action action-primary canva-button" data-template-id="explore-button" style="background: linear-gradient(135deg, rgb(77, 124, 255), rgb(168, 85, 247)); color: rgb(255, 255, 255); font-weight: 900; font-style: normal; font-size: 16px;">Explorar games</a> <a href="#quiz" class="action action-secondary canva-button" data-template-id="quiz-button" style="background: rgb(13, 27, 45); color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 16px;">Fazer o quiz</a>
+      </div>
+     </div>
+     <div class="game-panel" role="img" aria-label="Painel futurista que representa tecnologia, controles e energia dos jogos digitais" data-template-id="hero-panel" style="background: linear-gradient(145deg, rgb(13, 27, 45), rgb(16, 18, 45));">
+      <div class="pixels" aria-hidden="true"></div><span class="hud-label one" aria-hidden="true">PLAYER / 01</span> <span class="hud-label two" aria-hidden="true">LEVEL UP</span>
+      <div class="panel-orb" aria-hidden="true"></div>
+      <div class="controller" aria-hidden="true"></div>
+     </div>
+    </div>
+   </section>
+   <section id="sobre" aria-labelledby="about-title">
+    <div class="section-shell"><span class="eyebrow" data-template-id="about-eyebrow" style="color: rgb(32, 217, 242); font-weight: 900; font-style: normal; font-size: 16px; letter-spacing: 0.12rem;">Começando o jogo</span>
+     <h2 id="about-title" data-template-id="about-title" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 24px;">O que são jogos digitais?</h2>
+     <p class="intro canva-text" data-template-id="about-intro" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 17px;">Games são experiências interativas que combinam tecnologia, regras, criatividade e participação ativa.</p>
+     <div class="cards">
+      <article class="info-card canva-card" data-template-id="info-card-one" style="background: rgb(13, 27, 45);">
+       <span class="info-icon" aria-hidden="true">🎮</span>
+       <h3 data-template-id="info-one-title" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 800; font-style: normal; font-size: 19px;">Experiências interativas</h3>
+       <p data-template-id="info-one-text" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Jogos digitais convidam pessoas a tomar decisões, superar desafios e participar de mundos criados por designers.</p>
+      </article>
+      <article class="info-card canva-card" data-template-id="info-card-two" style="background: rgb(13, 27, 45);">
+       <span class="info-icon" aria-hidden="true">⚙</span>
+       <h3 data-template-id="info-two-title" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 800; font-style: normal; font-size: 19px;">Como funcionam</h3>
+       <p data-template-id="info-two-text" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Regras, interação, software e hardware trabalham juntos para transformar comandos em imagens, sons e respostas.</p>
+      </article>
+      <article class="info-card canva-card" data-template-id="info-card-three" style="background: rgb(13, 27, 45);">
+       <span class="info-icon" aria-hidden="true">⌁</span>
+       <h3 data-template-id="info-three-title" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 800; font-style: normal; font-size: 19px;">Em evolução</h3>
+       <p data-template-id="info-three-text" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Dos arcades aos mundos online, os jogos evoluíram com novas telas, controles, redes e formas de contar histórias.</p>
+      </article>
+      <article class="info-card canva-card" data-template-id="info-card-four" style="background: rgb(13, 27, 45);">
+       <span class="info-icon" aria-hidden="true">✦</span>
+       <h3 data-template-id="info-four-title" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 800; font-style: normal; font-size: 19px;">Cultura contemporânea</h3>
+       <p data-template-id="info-four-text" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Os games fazem parte da cultura atual, conectando entretenimento, arte, educação, comunicação e tecnologia.</p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="generos" aria-labelledby="genre-title">
+    <div class="section-shell"><span class="eyebrow" data-template-id="genre-eyebrow" style="color: rgb(32, 217, 242); font-weight: 900; font-style: normal; font-size: 16px; letter-spacing: 0.12rem;">Escolha seu estilo</span>
+     <div class="genre-head">
+      <div>
+       <h2 id="genre-title" data-template-id="genre-title" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 24px;">Gêneros para todos os tipos de jogador</h2>
+       <p class="intro canva-text" data-template-id="genre-intro" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 17px;">Um mesmo jogo pode misturar diferentes gêneros. Use os filtros para conhecer algumas categorias populares.</p>
+      </div>
+      <p class="result-count" id="genre-count" aria-live="polite"></p>
+     </div>
+     <div class="filter-row" role="group" aria-label="Filtros de gêneros"><button class="filter-button canva-button" type="button" data-filter="Todos" aria-pressed="true" data-template-id="filter-all" style="background: rgb(13, 27, 45); color: rgb(238, 246, 255); font-weight: 800; font-style: normal; font-size: 16px;">Todos</button> <button class="filter-button canva-button" type="button" data-filter="Ação" aria-pressed="false" data-template-id="filter-action" style="background: rgb(13, 27, 45); color: rgb(238, 246, 255); font-weight: 800; font-style: normal; font-size: 16px;">Ação</button> <button class="filter-button canva-button" type="button" data-filter="Aventura" aria-pressed="false" data-template-id="filter-adventure" style="background: rgb(13, 27, 45); color: rgb(238, 246, 255); font-weight: 800; font-style: normal; font-size: 16px;">Aventura</button> <button class="filter-button canva-button" type="button" data-filter="RPG" aria-pressed="false" data-template-id="filter-rpg" style="background: rgb(13, 27, 45); color: rgb(238, 246, 255); font-weight: 800; font-style: normal; font-size: 16px;">RPG</button> <button class="filter-button canva-button" type="button" data-filter="Estratégia" aria-pressed="false" data-template-id="filter-strategy" style="background: rgb(13, 27, 45); color: rgb(238, 246, 255); font-weight: 800; font-style: normal; font-size: 16px;">Estratégia</button> <button class="filter-button canva-button" type="button" data-filter="Esportes" aria-pressed="false" data-template-id="filter-sports" style="background: rgb(13, 27, 45); color: rgb(238, 246, 255); font-weight: 800; font-style: normal; font-size: 16px;">Esportes</button> <button class="filter-button canva-button" type="button" data-filter="Simulação" aria-pressed="false" data-template-id="filter-simulation" style="background: rgb(13, 27, 45); color: rgb(238, 246, 255); font-weight: 800; font-style: normal; font-size: 16px;">Simulação</button> <button class="filter-button canva-button" type="button" data-filter="Terror" aria-pressed="false" data-template-id="filter-horror" style="background: rgb(13, 27, 45); color: rgb(238, 246, 255); font-weight: 800; font-style: normal; font-size: 16px;">Terror</button> <button class="filter-button canva-button" type="button" data-filter="Corrida" aria-pressed="false" data-template-id="filter-racing" style="background: rgb(13, 27, 45); color: rgb(238, 246, 255); font-weight: 800; font-style: normal; font-size: 16px;">Corrida</button>
+     </div>
+     <div class="genre-grid" id="genre-grid" aria-live="polite"></div>
+    </div>
+   </section>
+   <section class="evolution" id="evolucao" aria-labelledby="evolution-title">
+    <div class="section-shell"><span class="eyebrow" data-template-id="evolution-eyebrow" style="color: rgb(32, 217, 242); font-weight: 900; font-style: normal; font-size: 16px; letter-spacing: 0.12rem;">Linha do tempo</span>
+     <h2 id="evolution-title" data-template-id="evolution-title" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 24px;">A evolução dos games</h2>
+     <p class="intro canva-text" data-template-id="evolution-intro" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 17px;">Clique em cada período para observar como tecnologias e hábitos de jogo foram se transformando.</p>
+     <div class="timeline-grid" role="group" aria-label="Períodos da evolução dos games"><button class="timeline-button canva-button" data-era="0" type="button" aria-expanded="true" aria-controls="timeline-detail"><strong data-template-id="era-one" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 16px;">1970</strong><span data-template-id="era-one-short" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Primeiros arcades</span></button> <button class="timeline-button canva-button" data-era="1" type="button" aria-expanded="false" aria-controls="timeline-detail"><strong data-template-id="era-two" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 16px;">1980</strong><span data-template-id="era-two-short" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Consoles domésticos</span></button> <button class="timeline-button canva-button" data-era="2" type="button" aria-expanded="false" aria-controls="timeline-detail"><strong data-template-id="era-three" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 16px;">1990</strong><span data-template-id="era-three-short" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Gráficos 3D</span></button> <button class="timeline-button canva-button" data-era="3" type="button" aria-expanded="false" aria-controls="timeline-detail"><strong data-template-id="era-four" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 16px;">2000</strong><span data-template-id="era-four-short" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Internet e online</span></button> <button class="timeline-button canva-button" data-era="4" type="button" aria-expanded="false" aria-controls="timeline-detail"><strong data-template-id="era-five" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 16px;">2010</strong><span data-template-id="era-five-short" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Jogos mobile</span></button> <button class="timeline-button canva-button" data-era="5" type="button" aria-expanded="false" aria-controls="timeline-detail"><strong data-template-id="era-six" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 16px;">2020</strong><span data-template-id="era-six-short" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Cloud e realidade virtual</span></button>
+     </div>
+     <div class="timeline-detail" id="timeline-detail" tabindex="-1" aria-live="polite">
+      <h3 id="detail-title"></h3>
+      <p id="detail-text"></p>
+     </div>
+    </div>
+   </section>
+   <section id="beneficios" aria-labelledby="benefits-title">
+    <div class="section-shell"><span class="eyebrow" data-template-id="benefits-eyebrow" style="color: rgb(32, 217, 242); font-weight: 900; font-style: normal; font-size: 16px; letter-spacing: 0.12rem;">Jogar com equilíbrio</span>
+     <h2 id="benefits-title" data-template-id="benefits-title" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 24px;">Benefícios e desafios</h2>
+     <p class="intro canva-text" data-template-id="benefits-intro" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 17px;">Os efeitos dos jogos dependem do tipo de jogo, da frequência, do contexto de uso e das escolhas de cada pessoa.</p>
+     <div class="two-columns">
+      <article class="column-card benefits canva-card" data-template-id="benefit-card" style="background: rgb(13, 27, 45);">
+       <h3 data-template-id="benefit-heading" class="canva-text" style="color: rgb(82, 220, 154); font-weight: 900; font-style: normal; font-size: 19px;">BENEFÍCIOS</h3>
+       <ul>
+        <li data-template-id="benefit-one" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Estímulo à resolução de problemas</li>
+        <li data-template-id="benefit-two" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Espaço para criatividade</li>
+        <li data-template-id="benefit-three" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Prática de coordenação motora</li>
+        <li data-template-id="benefit-four" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Possibilidades de trabalho em equipe</li>
+        <li data-template-id="benefit-five" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Apoio à aprendizagem em contextos adequados</li>
+        <li data-template-id="benefit-six" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Oportunidades de socialização</li>
+       </ul>
+      </article>
+      <article class="column-card challenges canva-card" data-template-id="challenge-card" style="background: rgb(13, 27, 45);">
+       <h3 data-template-id="challenge-heading" class="canva-text" style="color: rgb(239, 93, 168); font-weight: 900; font-style: normal; font-size: 19px;">DESAFIOS</h3>
+       <ul>
+        <li data-template-id="challenge-one" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Excesso de tempo de tela</li>
+        <li data-template-id="challenge-two" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Comportamento sedentário</li>
+        <li data-template-id="challenge-three" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Gastos dentro dos jogos</li>
+        <li data-template-id="challenge-four" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Contato com conteúdo inadequado</li>
+        <li data-template-id="challenge-five" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Possível dependência</li>
+       </ul>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="curiosidades" aria-labelledby="curiosity-title">
+    <div class="section-shell"><span class="eyebrow" data-template-id="curiosity-eyebrow" style="color: rgb(32, 217, 242); font-weight: 900; font-style: normal; font-size: 16px; letter-spacing: 0.12rem;">Fatos de jogo</span>
+     <h2 id="curiosity-title" data-template-id="curiosity-title" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 24px;">Curiosidades para explorar</h2>
+     <div class="curiosity-layout">
+      <article class="fact-card canva-card" id="curiosity-card">
+       <strong data-template-id="curiosity-label" class="canva-text" style="color: rgb(32, 217, 242); font-weight: 900; font-style: normal; font-size: 16px;">CURIOSIDADE ALEATÓRIA</strong>
+       <p id="curiosity-text" aria-live="polite"></p><button class="action action-primary canva-button" id="curiosity-button" type="button" data-template-id="curiosity-button" style="background: linear-gradient(135deg, rgb(77, 124, 255), rgb(168, 85, 247)); color: rgb(255, 255, 255); font-weight: 900; font-style: normal; font-size: 16px;">Mostrar curiosidade</button>
+      </article>
+      <article class="fact-card canva-card" id="did-you-know-card">
+       <strong data-template-id="did-you-know-label" class="canva-text" style="color: rgb(32, 217, 242); font-weight: 900; font-style: normal; font-size: 16px;">VOCÊ SABIA?</strong>
+       <p id="did-you-know-text" aria-live="polite"></p>
+       <p class="counter" id="fact-count"></p><button class="action action-secondary canva-button" id="fact-button" type="button" data-template-id="fact-button" style="background: rgb(13, 27, 45); color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 16px;">Gerar novo fato</button>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="quiz" aria-labelledby="quiz-title">
+    <div class="section-shell"><span class="eyebrow" data-template-id="quiz-eyebrow" style="color: rgb(32, 217, 242); font-weight: 900; font-style: normal; font-size: 16px; letter-spacing: 0.12rem;">Teste seus conhecimentos</span>
+     <h2 id="quiz-title" data-template-id="quiz-title" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 24px;">Quiz interativo</h2>
+     <p class="intro canva-text" data-template-id="quiz-intro" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 17px;">Responda uma pergunta por vez e descubra quanto você já sabe sobre o universo dos games.</p>
+     <div class="quiz-box canva-panel" data-template-id="quiz-box" style="background: rgb(13, 27, 45);">
+      <p class="quiz-status" id="quiz-status" aria-live="polite"></p>
+      <div class="progress-track" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1">
+       <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div id="quiz-content"></div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="site-footer" data-template-id="site-footer" style="background: rgb(13, 27, 45);">
+   <div class="footer-inner"><strong data-template-id="footer-brand" class="canva-text" style="color: rgb(238, 246, 255); font-weight: 800; font-style: normal; font-size: 16px;">GAMEVERSE — Explorando o universo dos jogos digitais.</strong>
+    <nav class="footer-nav" aria-label="Navegação do rodapé"><a href="#inicio" class="canva-link" data-template-id="footer-home" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Início</a><a href="#generos" class="canva-link" data-template-id="footer-genres" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Gêneros</a><a href="#evolucao" class="canva-link" data-template-id="footer-evolution" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Evolução</a><a href="#beneficios" class="canva-link" data-template-id="footer-benefits" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Benefícios</a><a href="#quiz" class="canva-link" data-template-id="footer-quiz" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Quiz</a>
+    </nav>
+    <div class="footer-bottom">
+     <span data-template-id="footer-note" class="canva-text" style="color: rgb(167, 184, 202); font-weight: 400; font-style: normal; font-size: 16px;">Projeto desenvolvido para fins educacionais.</span><span id="year"></span><button class="action action-secondary to-top canva-button" id="top-button" type="button" data-template-id="top-button" style="background: rgb(13, 27, 45); color: rgb(238, 246, 255); font-weight: 900; font-style: normal; font-size: 16px;">Voltar ao topo</button>
+    </div>
+   </div>
+  </footer>
+  <script src="/_sdk/c6bcadf20ce5820f.editing_sdk.js" integrity="sha512-LVukVCTKnKSxy98w+wCVzDAxVXBG2vy32XblXlmJD9CPFnF2/FVc75CFngl41IdXcX3sVHJc9olw64zrPM/FIA=="></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const genres = [
+        { name: "Ação", icon: "⚡", description: "Ritmo rápido, reflexos e desafios em tempo real.", example: "Exemplo: Minecraft também pode incluir ação e exploração." },
+        { name: "Aventura", icon: "🧭", description: "Exploração, descobertas e histórias guiadas por objetivos.", example: "Exemplo: The Legend of Zelda." },
+        { name: "RPG", icon: "✦", description: "Personagens evoluem, fazem escolhas e vivem narrativas.", example: "Exemplo: Pokémon." },
+        { name: "Estratégia", icon: "♟", description: "Planejamento, gestão de recursos e decisões táticas.", example: "Exemplo: Civilization." },
+        { name: "Esportes", icon: "⚽", description: "Simulam ou recriam disputas esportivas.", example: "Exemplo: FIFA / EA Sports FC." },
+        { name: "Simulação", icon: "⌂", description: "Permitem experimentar sistemas, cidades ou rotinas.", example: "Exemplo: The Sims." },
+        { name: "Terror", icon: "◈", description: "Criam tensão por atmosfera, narrativa e sobrevivência.", example: "Exemplo: Resident Evil." },
+        { name: "Corrida", icon: "🏁", description: "Desafiam jogadores em pistas e veículos.", example: "Exemplo: Mario Kart." }
+      ];
+
+      const eras = [
+        ["1970 — Primeiros arcades", "Máquinas instaladas em espaços públicos ajudaram a popularizar partidas curtas e competitivas. Jogos simples mostravam que telas também podiam ser espaços de diversão e interação."],
+        ["1980 — Consoles domésticos ganham popularidade", "Os games chegaram a mais casas. Personagens marcantes e franquias duradouras passaram a fazer parte da cultura popular."],
+        ["1990 — Gráficos 3D e novas experiências", "O uso de ambientes tridimensionais ampliou a exploração, a movimentação de câmeras e as possibilidades de criação."],
+        ["2000 — Internet e jogos online", "Conexões online aproximaram jogadores em partidas cooperativas e competitivas, formando comunidades globais."],
+        ["2010 — Smartphones e jogos mobile", "Celulares levaram jogos a novos públicos, permitindo experiências rápidas e acessíveis em diferentes momentos do dia."],
+        ["2020 — Cloud gaming, realidade virtual e novas tecnologias", "Novas formas de processamento e interação exploram serviços em nuvem, ambientes imersivos e dispositivos variados."]
+      ];
+
+      const curiosities = [
+        "Os primeiros videogames eram muito diferentes dos atuais: muitos tinham regras simples e gráficos formados por poucos pontos na tela.",
+        "Jogos digitais também são usados na educação para explorar conteúdos, resolver desafios e criar simulações.",
+        "Existem competições profissionais de esports, com equipes, treinamentos e torneios organizados.",
+        "A indústria de games movimenta bilhões de dólares e reúne pessoas que criam, jogam, pesquisam e compartilham experiências.",
+        "Jogos podem contar histórias complexas, usando personagens, música, escolhas e cenários como filmes e livros."
+      ];
+
+      const facts = [
+        "Criar um jogo envolve áreas como programação, arte, som, roteiro, design e testes.",
+        "Muitos jogos oferecem opções de acessibilidade, como legendas, remapeamento de controles e ajustes visuais.",
+        "O design de fases ajuda a orientar jogadores sem precisar explicar cada passo em uma tela.",
+        "Jogos cooperativos podem exigir comunicação, planejamento e divisão de tarefas.",
+        "Um protótipo permite testar ideias antes de um jogo ficar pronto."
+      ];
+
+      const questions = [
+        { question: "O que significa RPG?", answers: ["Rapid Play Game", "Role-Playing Game", "Real Player Graphics", "Random Puzzle Game"], correct: 1 },
+        { question: "Qual gênero normalmente envolve corrida de veículos?", answers: ["Estratégia", "Terror", "Corrida", "Simulação"], correct: 2 },
+        { question: "O que é um jogo multiplayer?", answers: ["Um jogo com participação de vários jogadores", "Um jogo sem regras", "Um jogo somente para celular", "Um jogo com uma fase"], correct: 0 },
+        { question: "O que são esports?", answers: ["Jogos antigos", "Competições organizadas de jogos eletrônicos", "Apenas jogos de esporte físico", "Programas para criar jogos"], correct: 1 },
+        { question: "Qual tecnologia permite experiências imersivas usando ambientes virtuais?", answers: ["Realidade virtual", "Planilha digital", "Impressão 3D", "Mensagem instantânea"], correct: 0 }
+      ];
+
+      const $ = (selector) => document.querySelector(selector);
+      const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+      function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        const dark = theme === "dark";
+        $("#theme-toggle").setAttribute("aria-pressed", String(dark));
+        $("#theme-toggle").setAttribute("aria-label", dark ? "Ativar modo claro" : "Ativar modo escuro");
+        $("#theme-icon").textContent = dark ? "☀" : "◐";
+        $("#theme-label").textContent = dark ? "Claro" : "Escuro";
+      }
+
+      function initTheme() {
+        let saved = null;
+        try { saved = localStorage.getItem("gameverse-theme"); } catch (error) { saved = null; }
+        const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        applyTheme(saved || (systemDark ? "dark" : "light"));
+        $("#theme-toggle").addEventListener("click", () => {
+          const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+          applyTheme(next);
+          try { localStorage.setItem("gameverse-theme", next); } catch (error) { /* armazenamento pode estar indisponível */ }
+        });
+      }
+
+      function initMenu() {
+        const toggle = $("#menu-toggle");
+        const nav = $("#main-navigation");
+        toggle.addEventListener("click", () => {
+          const open = nav.classList.toggle("is-open");
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.textContent = open ? "✕" : "☰";
+        });
+        $$("#main-navigation a").forEach(link => link.addEventListener("click", () => {
+          nav.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.textContent = "☰";
+        }));
+      }
+
+      function renderGenres(filter = "Todos") {
+        const grid = $("#genre-grid");
+        const visible = filter === "Todos" ? genres : genres.filter(item => item.name === filter);
+        grid.textContent = "";
+        visible.forEach(item => {
+          const article = document.createElement("article");
+          article.className = "genre-card";
+          const icon = document.createElement("span");
+          icon.className = "genre-symbol";
+          icon.setAttribute("aria-hidden", "true");
+          icon.textContent = item.icon;
+          const title = document.createElement("h3");
+          title.textContent = item.name;
+          const description = document.createElement("p");
+          description.textContent = item.description;
+          const example = document.createElement("p");
+          example.className = "genre-example";
+          example.textContent = item.example;
+          article.append(icon, title, description, example);
+          grid.appendChild(article);
+        });
+        $("#genre-count").textContent = visible.length + (visible.length === 1 ? " gênero exibido" : " gêneros exibidos");
+      }
+
+      function initGenres() {
+        $$(".filter-button").forEach(button => button.addEventListener("click", () => {
+          $$(".filter-button").forEach(item => item.setAttribute("aria-pressed", "false"));
+          button.setAttribute("aria-pressed", "true");
+          renderGenres(button.dataset.filter);
+        }));
+        renderGenres();
+      }
+
+      function showEra(index, moveFocus) {
+        const era = eras[index];
+        $("#detail-title").textContent = era[0];
+        $("#detail-text").textContent = era[1];
+        $$(".timeline-button").forEach((button, buttonIndex) => button.setAttribute("aria-expanded", String(buttonIndex === index)));
+        if (moveFocus) $("#timeline-detail").focus();
+      }
+
+      function initTimeline() {
+        $$(".timeline-button").forEach(button => button.addEventListener("click", () => showEra(Number(button.dataset.era), true)));
+        showEra(0, false);
+      }
+
+      function randomDifferent(items, previous) {
+        if (items.length < 2) return items[0];
+        let next = previous;
+        while (next === previous) next = items[Math.floor(Math.random() * items.length)];
+        return next;
+      }
+
+      function initFacts() {
+        let previousCuriosity = "";
+        let previousFact = "";
+        let viewed = 0;
+        function updateCard(card, textElement, text) {
+          card.classList.remove("is-updating");
+          void card.offsetWidth;
+          card.classList.add("is-updating");
+          textElement.textContent = text;
+        }
+        $("#curiosity-button").addEventListener("click", () => {
+          previousCuriosity = randomDifferent(curiosities, previousCuriosity);
+          updateCard($("#curiosity-card"), $("#curiosity-text"), previousCuriosity);
+        });
+        $("#fact-button").addEventListener("click", () => {
+          previousFact = randomDifferent(facts, previousFact);
+          viewed += 1;
+          updateCard($("#did-you-know-card"), $("#did-you-know-text"), previousFact);
+          $("#fact-count").textContent = viewed + (viewed === 1 ? " fato visualizado" : " fatos visualizados");
+        });
+        $("#curiosity-button").click();
+        $("#fact-button").click();
+      }
+
+      function initQuiz() {
+        let current = 0;
+        let score = 0;
+        let answered = false;
+        const content = $("#quiz-content");
+        const status = $("#quiz-status");
+        const progress = $("#progress-fill").parentElement;
+
+        function renderQuestion() {
+          answered = false;
+          const item = questions[current];
+          status.textContent = "Pergunta " + (current + 1) + " de " + questions.length + " · Pontuação: " + score;
+          progress.setAttribute("aria-valuenow", String(current + 1));
+          progress.setAttribute("aria-valuetext", "Pergunta " + (current + 1) + " de " + questions.length);
+          $("#progress-fill").style.width = ((current + 1) / questions.length * 100) + "%";
+          content.textContent = "";
+
+          const title = document.createElement("h3");
+          title.className = "question-title";
+          title.tabIndex = -1;
+          title.textContent = item.question;
+          const list = document.createElement("div");
+          list.className = "answer-list";
+          list.setAttribute("role", "group");
+          list.setAttribute("aria-label", "Alternativas da pergunta");
+
+          item.answers.forEach((answer, index) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "answer-button";
+            button.textContent = answer;
+            button.addEventListener("click", () => answerQuestion(index, list));
+            list.appendChild(button);
+          });
+
+          const feedback = document.createElement("p");
+          feedback.className = "feedback";
+          feedback.setAttribute("aria-live", "polite");
+          const nextWrap = document.createElement("div");
+          nextWrap.className = "next-wrap";
+          content.append(title, list, feedback, nextWrap);
+          title.focus();
+        }
+
+        function answerQuestion(selected, list) {
+          if (answered) return;
+          answered = true;
+          const item = questions[current];
+          const buttons = [...list.querySelectorAll("button")];
+          buttons.forEach((button, index) => {
+            button.disabled = true;
+            if (index === item.correct) button.classList.add("correct");
+            if (index === selected && index !== item.correct) button.classList.add("incorrect");
+          });
+          const feedback = content.querySelector(".feedback");
+          const isCorrect = selected === item.correct;
+          if (isCorrect) {
+            score += 1;
+            feedback.textContent = "✓ Correta! Boa resposta.";
+            feedback.classList.add("correct-text");
+          } else {
+            feedback.textContent = "✕ Incorreta. A resposta correta é: " + item.answers[item.correct] + ".";
+            feedback.classList.add("incorrect-text");
+          }
+          status.textContent = "Pergunta " + (current + 1) + " de " + questions.length + " · Pontuação: " + score;
+          const next = document.createElement("button");
+          next.type = "button";
+          next.className = "action action-primary";
+          next.textContent = current === questions.length - 1 ? "Ver resultado" : "Próxima pergunta";
+          next.addEventListener("click", () => {
+            current += 1;
+            if (current < questions.length) renderQuestion();
+            else renderResult();
+          });
+          content.querySelector(".next-wrap").appendChild(next);
+          next.focus();
+        }
+
+        function renderResult() {
+          progress.setAttribute("aria-valuenow", "5");
+          progress.setAttribute("aria-valuetext", "Quiz concluído");
+          $("#progress-fill").style.width = "100%";
+          status.textContent = "Quiz concluído · Pontuação final: " + score + " de " + questions.length;
+          content.textContent = "";
+          const title = document.createElement("h3");
+          title.className = "question-title";
+          title.tabIndex = -1;
+          title.textContent = "Você acertou " + score + " de " + questions.length + "!";
+          const message = document.createElement("p");
+          message.className = "intro";
+          message.textContent = score === 5 ? "Excelente! Você demonstrou muito conhecimento sobre jogos digitais." : score >= 3 ? "Muito bem! Você já conhece ideias importantes do universo dos games." : "Bom começo! Explore a página e tente novamente para aprender ainda mais.";
+          const restart = document.createElement("button");
+          restart.type = "button";
+          restart.className = "action action-primary";
+          restart.textContent = "Jogar novamente";
+          restart.addEventListener("click", () => {
+            current = 0;
+            score = 0;
+            renderQuestion();
+          });
+          content.append(title, message, restart);
+          title.focus();
+        }
+        renderQuestion();
+      }
+
+      function initActiveNav() {
+        const sections = ["inicio", "generos", "evolucao", "beneficios", "quiz"].map(id => document.getElementById(id));
+        const links = $$("[data-section-link]");
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            links.forEach(link => {
+              const active = link.dataset.sectionLink === entry.target.id;
+              if (active) link.setAttribute("aria-current", "page");
+              else link.removeAttribute("aria-current");
+            });
+          });
+        }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+        sections.forEach(section => observer.observe(section));
+      }
+
+      function initTopButton() {
+        $("#top-button").addEventListener("click", () => {
+          document.getElementById("inicio").scrollIntoView({ behavior: "smooth" });
+          setTimeout(() => $("#hero-title").focus(), 350);
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        $("#year").textContent = "© " + new Date().getFullYear();
+        initTheme();
+        initMenu();
+        initGenres();
+        initTimeline();
+        initFacts();
+        initQuiz();
+        initActiveNav();
+        initTopButton();
+      });
+    })();
+  </script>
+ 
+</body></html>
